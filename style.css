@@ -1,0 +1,535 @@
+/* =========================================================================
+   E-PKL PRO — STYLESHEET UTAMA (UI RESPONSIF, SERTIFIKAT & CETAK A4 PRESISI)
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+.font-serif-cert {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* ==================== CUSTOM SCROLLBAR HALUS ==================== */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==================== KANVAS SERTIFIKAT & DAFTAR NILAI (A4 LANDSCAPE 96 DPI) ==================== */
+#print-area {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transform-origin: top left;
+  width: 1123px;
+}
+
+.cert-sheet {
+  width: 1123px;
+  height: 794px;
+  position: relative;
+  background-color: #ffffff;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.18);
+  flex-shrink: 0;
+}
+
+.cert-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#cert-watermark-img {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 340px;
+  object-fit: contain;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Pas Foto Peserta PKL 3x4 cm di Halaman 1 (Posisi Lebih Tinggi dari Tanda Tangan) */
+.cert-photo-slot {
+  margin-top: -18px;
+}
+
+.cert-photo-frame {
+  width: 113px;   /* 3 cm pada kanvas A4 96 DPI (1123px) */
+  height: 151px;  /* 4 cm pada kanvas A4 96 DPI (794px) */
+  padding: 2px;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+#cert-student-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 2px;
+}
+
+#cert-student-photo.hidden {
+  display: none;
+}
+
+/* Cap Stempel & Tanda Tangan Pejabat */
+.cert-stamp-overlay {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cert-signature-img {
+  position: relative;
+  z-index: 20;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Kanvas Tanda Tangan Digital Interaktif */
+#signature-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ==================== TABEL 3 ASPEK PENILAIAN HALAMAN 2 ==================== */
+.aspect-card-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #334155;
+}
+
+.aspect-card-table th {
+  background-color: #102a71;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+
+.aspect-card-table td {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 6.5px 14px;
+}
+
+.aspect-card-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==================== STICKY KOLOM TABEL NILAI (TABLET & DESKTOP) ==================== */
+.sticky-col-1 {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+
+.sticky-col-2 {
+  position: sticky;
+  left: 44px;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.sticky-col-3 {
+  position: sticky;
+  left: 156px;
+  z-index: 10;
+  box-shadow: 3px 0 8px -4px rgba(15, 23, 42, 0.14);
+}
+
+thead .sticky-col-1,
+thead .sticky-col-2,
+thead .sticky-col-3 {
+  z-index: 18;
+}
+
+/* ==================== KARTU DAFTAR PESERTA RESPONSIF (MOBILE < 768PX) ==================== */
+.mobile-student-card {
+  padding: 14px 16px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mobile-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mobile-card-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mobile-card-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.mobile-card-nis {
+  font-size: 11px;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mobile-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #475569;
+  background-color: #f8fafc;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+}
+
+.mobile-card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mobile-score-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-score-box.final-score {
+  background-color: #fefce8;
+  border-color: #fde047;
+}
+
+.mobile-score-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.mobile-score-val {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.mobile-score-box.final-score .mobile-score-val {
+  color: #b45309;
+}
+
+.mobile-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mobile-card-actions button {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+/* ==================== PERBAIKAN SINKRONISASI UI & RESPONSIF ==================== */
+
+/* Fallback utilitas di index.html agar konsisten di Tailwind CSS v3 CDN */
+.w-68 {
+  width: 17rem;
+}
+
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.shadow-2xs {
+  box-shadow: 0 1px 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+.backdrop-blur-xs {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* Wadah pratinjau sertifikat A4 (padding 16px cocok dengan -32px di app.js) */
+#cert-viewport-box {
+  width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #e2e8f0;
+  border: 1px solid #cbd5e1;
+}
+
+#cert-scale-host {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Kartu peserta hanya tampil di mobile (< 768px) & diberi pemisah */
+.mobile-student-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-student-card:not(:last-child) {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .mobile-student-cards-wrapper {
+    display: none !important;
+  }
+}
+
+/* Kunci lebar kolom sticky agar offset left: 44px dan 156px selalu presisi */
+.sticky-col-1 {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+}
+
+.sticky-col-2 {
+  width: 112px;
+  min-width: 112px;
+  max-width: 112px;
+}
+
+.sticky-col-3 {
+  min-width: 170px;
+}
+
+#nilai-table-body td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#nilai-table-body tr:hover td.sticky-col-1,
+#nilai-table-body tr:hover td.sticky-col-2,
+#nilai-table-body tr:hover td.sticky-col-3 {
+  background-color: #eff6ff;
+}
+
+/* Kerapian filter toolbar & kontrol sertifikat di mobile/tablet */
+@media (max-width: 1023px) {
+  .filter-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cert-selector-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cert-nav-buttons {
+    justify-content: space-between;
+  }
+
+  .cert-nav-buttons > span {
+    flex: 1;
+  }
+
+  .btn-full-mobile {
+    width: 100%;
+  }
+}
+/* =========================================================================
+   ATURAN CETAK / PRINT A4 LANDSCAPE (2 HALAMAN PENUH, TANPA POTONGAN)
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0mm;
+  }
+
+  /* Kunci ukuran fisik pas foto tepat 3x4 cm saat cetak A4 */
+  .cert-photo-slot {
+    margin-top: -5mm !important;
+  }
+
+  .cert-photo-frame {
+    width: 30mm !important;
+    height: 40mm !important;
+    padding: 0.5mm !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-scheme: exact !important;
+  }
+
+  html,
+  body {
+    width: 297mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  /* Sembunyikan seluruh antarmuka navigasi & modal saat mencetak */
+  #sidebar,
+  #sidebar-backdrop,
+  #admin-topbar,
+  #cert-admin-controls,
+  #cert-signature-panel,
+  #student-portal-bar,
+  #toast-container,
+  #admin-login-screen,
+  #student-modal,
+  #signature-pad-modal,
+  #assessment-format-modal,
+  #tab-dashboard,
+  #tab-nilai,
+  #tab-sheets,
+  #tab-pengaturan,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Bebaskan wadah pembungkus dari batas tinggi, padding, & overflow */
+  body > div,
+  main,
+  #tab-sertifikat,
+  #cert-viewport-box,
+  #cert-scale-host {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Reset skala pratinjau agar tercetak pada ukuran 100% A4 Landscape */
+  #print-area {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    width: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Setiap halaman sertifikat menempati tepat 1 lembar A4 Landscape */
+  .cert-sheet {
+    width: 297mm !important;
+    height: 209.6mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    position: relative !important;
+    background-color: #ffffff !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #cert-page-1 {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  #cert-page-2 {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
